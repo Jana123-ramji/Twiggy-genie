@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-navy-950: #090d16;
+  --color-navy-900: #0e1422;
+  --color-navy-850: #131b2e;
+  --color-navy-800: #1a243b;
+  --color-brand: #ff6b35;
+  --color-brand-soft: #ff8c5a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: #090d16;
+    color: #e2e8f0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 107, 53, 0.45);
+}
+
+.surface-card {
+  background: linear-gradient(180deg, rgba(22, 31, 51, 0.85) 0%, rgba(15, 22, 37, 0.92) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.surface-elevated {
+  background: rgba(17, 25, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(14px);
+}

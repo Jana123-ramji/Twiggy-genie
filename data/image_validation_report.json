@@ -1,0 +1,72 @@
+{
+  "dishes": {
+    "total": 3000,
+    "assigned": 0,
+    "coverage_pct": 0.0,
+    "missing_count": 3000,
+    "missing_sample": [
+      "D0001",
+      "D0002",
+      "D0003",
+      "D0004",
+      "D0005",
+      "D0006",
+      "D0007",
+      "D0008",
+      "D0009",
+      "D0010",
+      "D0011",
+      "D0012",
+      "D0013",
+      "D0014",
+      "D0015"
+    ],
+    "broken_count": 0,
+    "broken_sample": [],
+    "forbidden_cross_entity_paths": [],
+    "duplicate_url_groups": 0,
+    "duplicate_sha256_groups": 0,
+    "duplicate_phash_exact_groups": 0,
+    "near_duplicate_pairs_count": 0,
+    "near_duplicate_pairs_sample": [],
+    "passed": false
+  },
+  "restaurants": {
+    "total": 120,
+    "assigned": 0,
+    "coverage_pct": 0.0,
+    "missing_count": 120,
+    "missing_sample": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013",
+      "R014",
+      "R015"
+    ],
+    "broken_count": 0,
+    "broken_sample": [],
+    "forbidden_cross_entity_paths": [],
+    "duplicate_url_groups": 0,
+    "duplicate_sha256_groups": 0,
+    "duplicate_phash_exact_groups": 0,
+    "near_duplicate_pairs_count": 0,
+    "near_duplicate_pairs_sample": [],
+    "passed": false
+  },
+  "cross_entity_isolation": {
+    "shared_sha256_hashes": 0,
+    "shared_phash_exact": 0,
+    "isolated": true
+  },
+  "all_acceptance_checks_passed": false
+}
