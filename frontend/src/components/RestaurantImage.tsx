@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Store } from 'lucide-react';
+import { apiUrl } from '../services/api';
 
 // Strictly isolated restaurant manifest cache — never reads dish images
 let restaurantManifestCache: Record<string, string> | null = null;
@@ -9,7 +10,7 @@ export function loadRestaurantImageManifest(forceRefresh = false): Promise<Recor
   if (restaurantManifestCache && !forceRefresh) return Promise.resolve(restaurantManifestCache);
   if (restaurantManifestPromise && !forceRefresh) return restaurantManifestPromise;
 
-  restaurantManifestPromise = fetch('/api/restaurant-images/manifest')
+  restaurantManifestPromise = fetch(apiUrl('/api/restaurant-images/manifest'))
     .then((r) => (r.ok ? r.json() : { images: {} }))
     .then((data) => {
       const raw = (data?.images as Record<string, string>) || {};

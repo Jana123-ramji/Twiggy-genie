@@ -12,6 +12,12 @@ class Base(DeclarativeBase):
 
 
 def _build_engine(database_url: str):
+    # Normalize Render / Heroku postgres:// or postgresql:// URLs for psycopg v3
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif database_url.startswith("postgresql://") and "+psycopg" not in database_url and "+asyncpg" not in database_url:
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
     is_sqlite = database_url.startswith("sqlite")
     if is_sqlite and database_url.startswith("sqlite:///"):
         db_file = database_url.replace("sqlite:///", "", 1)

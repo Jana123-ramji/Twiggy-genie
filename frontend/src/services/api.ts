@@ -20,6 +20,12 @@ import type {
 
 const TOKEN_KEY = 'twiggy_genie_token';
 
+export const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || '').replace(/\/+$/, '');
+
+export function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 export function getStoredToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);
 }
@@ -39,7 +45,7 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers['Authorization'] = `Bearer ${token}`;
   }
 
-  const res = await fetch(path, { ...options, headers });
+  const res = await fetch(apiUrl(path), { ...options, headers });
   if (!res.ok) {
     let detail = `Request failed (${res.status})`;
     try {
@@ -212,7 +218,7 @@ export const api = {
 export function subscribeGroupStream(inviteCode: string, onUpdate: (room: GroupRoomView) => void): () => void {
   const token = getStoredToken();
   if (!token) return () => {};
-  const url = `/api/groups/${encodeURIComponent(inviteCode)}/stream?token=${encodeURIComponent(token)}`;
+  const url = apiUrl(`/api/groups/${encodeURIComponent(inviteCode)}/stream?token=${encodeURIComponent(token)}`);
   const es = new EventSource(url);
   es.addEventListener('room_update', (evt) => {
     try {
@@ -241,7 +247,7 @@ export async function streamGenieChat(
   callbacks: StreamCallbacks
 ): Promise<void> {
   const token = getStoredToken();
-  const res = await fetch('/api/chat/stream', {
+  const res = await fetch(apiUrl('/api/chat/stream'), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -329,7 +335,7 @@ export function subscribeOrderStream(
 ): () => void {
   const token = getStoredToken();
   if (!token) return () => {};
-  const url = `/api/orders/${encodeURIComponent(orderId)}/stream?token=${encodeURIComponent(token)}`;
+  const url = apiUrl(`/api/orders/${encodeURIComponent(orderId)}/stream?token=${encodeURIComponent(token)}`);
   const es = new EventSource(url);
 
   es.addEventListener('order_update', (evt) => {

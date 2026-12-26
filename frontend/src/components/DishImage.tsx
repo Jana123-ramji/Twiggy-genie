@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
+import { apiUrl } from '../services/api';
 
 // In-memory cache of the persistent backend dish_id -> unique WebP URL manifest
 let manifestCache: Record<string, string> | null = null;
@@ -9,7 +10,7 @@ export function loadDishImageManifest(forceRefresh = false): Promise<Record<stri
   if (manifestCache && !forceRefresh) return Promise.resolve(manifestCache);
   if (manifestPromise && !forceRefresh) return manifestPromise;
 
-  manifestPromise = fetch('/api/dish-images/manifest')
+  manifestPromise = fetch(apiUrl('/api/dish-images/manifest'))
     .then((r) => (r.ok ? r.json() : { images: {} }))
     .then((data) => {
       const raw = (data?.images as Record<string, string>) || {};
