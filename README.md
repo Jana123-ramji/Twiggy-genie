@@ -10,6 +10,58 @@ It combines:
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["Clients"]
+        WEB["Twiggy Genie Web App (React + Vite + TS)"]
+        VOICE["Voice Order (Web Speech EN / Hinglish / Tanglish)"]
+        EXT["External MCP Clients (Claude / ChatGPT / Gemini / Inspector)"]
+    end
+
+    subgraph Experiences["Genie Experiences (Additive UI)"]
+        SMB["Smart Meal Builder"]
+        GRP["Group Ordering Room (SSE)"]
+        DNA["Food DNA & Order Again"]
+        TRK["Live Delivery Tracking Map (SSE)"]
+    end
+
+    subgraph Backend["FastAPI Backend & ASGI Runtime"]
+        API["REST & SSE API (/api/*)"]
+        CHAT["Genie Chat Stream (/api/chat/stream)"]
+        AGENT["Genie AI Agent (LangGraph + Groq / Gemini / OpenRouter)"]
+        AUTH["Bearer JWT Auth Middleware"]
+        MCP["Official MCP Server (/mcp — Streamable HTTP)"]
+        SVC["Shared Services (Catalog, ETA, Cart, Orders, Meal Builder, Food DNA, Groups)"]
+        GUARD["Server-Side Guardrails (Diet, Allergen, Budget > ₹2,000, Prompt Injection)"]
+        SIM["Async Order Status Simulator"]
+    end
+
+    subgraph Storage["Persistence & Assets"]
+        DB[("PostgreSQL / SQLite (120 Restaurants, 3,000 Dishes)")]
+        IMG["Dual-Entity Image Manifests (/assets/dishes & /assets/restaurants)"]
+    end
+
+    VOICE --> WEB
+    WEB --> Experiences
+    WEB -->|"REST + SSE"| API
+    WEB -->|"SSE Streaming"| CHAT
+    Experiences -->|"REST + SSE"| API
+    CHAT --> AGENT
+    AGENT -->|"Official MCP Client + Bearer JWT"| AUTH
+    EXT -->|"Streamable HTTP + Bearer JWT"| AUTH
+    AUTH --> MCP
+    MCP --> SVC
+    API --> SVC
+    SVC --> GUARD
+    SVC --> DB
+    SVC --> IMG
+    SIM --> DB
+```
+
+---
+
 ## Key Features
 
 - **M1 — Auth & Isolated Eval Tokens:** Signup/login with `bcrypt` hashing + HS256 JWT tokens, editable diet/allergens/address/budget profile, and `POST /api/eval/token` creating a brand-new isolated user per call.
