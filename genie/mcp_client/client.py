@@ -45,8 +45,16 @@ class TwiggyMCPClient:
     """Authenticates to /mcp via Bearer JWT using the official MCP Streamable HTTP client."""
 
     def __init__(self, bearer_token: str, mcp_url: Optional[str] = None) -> None:
+        import os
+
         settings = get_settings()
-        self.mcp_url = (mcp_url or settings.mcp_server_url).rstrip("/")
+        port = os.getenv("PORT", "").strip()
+        raw_url = (mcp_url or settings.mcp_server_url or "").strip()
+        if "$PORT" in raw_url:
+            raw_url = raw_url.replace("$PORT", port or "8000")
+        if port and port != "8000" and raw_url in ("", "http://127.0.0.1:8000/mcp", "http://127.0.0.1:8000/mcp/"):
+            raw_url = f"http://127.0.0.1:{port}/mcp"
+        self.mcp_url = raw_url.rstrip("/")
         if not self.mcp_url.endswith("/"):
             self.mcp_url = self.mcp_url + "/"
         self.bearer_token = bearer_token

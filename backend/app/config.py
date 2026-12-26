@@ -1,3 +1,4 @@
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import List
@@ -28,7 +29,7 @@ class Settings(BaseSettings):
     confirmation_ttl_seconds: int = 300
     high_value_threshold_inr: int = 2000
 
-    mcp_server_url: str = "http://127.0.0.1:8000/mcp"
+    mcp_server_url: str = f"http://127.0.0.1:{os.getenv('PORT', '8000')}/mcp"
 
     delivery_avg_speed_kmh: float = 22.0
     delivery_road_factor: float = 1.35

@@ -483,5 +483,12 @@ async def stream_genie_turn(
         }
     except LLMNotConfiguredError as exc:
         yield {"event": "error", "data": {"code": "LLM_NOT_CONFIGURED", "message": str(exc)}}
-    except Exception as exc:
-        yield {"event": "error", "data": {"code": "AGENT_ERROR", "message": str(exc)}}
+    except BaseException as exc:
+        # Unwrap nested anyio ExceptionGroup/TaskGroup errors so real root cause is shown
+        def _unwrap(e: BaseException) -> str:
+            subs = getattr(e, "exceptions", None)
+            if subs:
+                return " | ".join(_unwrap(sub) for sub in subs)
+            return f"{type(e).__name__}: {e}"
+
+        yield {"event": "error", "data": {"code": "AGENT_ERROR", "message": _unwrap(exc)}}
